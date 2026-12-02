@@ -181,3 +181,21 @@ render(); updateCart();
 </script>
 </body>
 </html>
+<script src="https://www.paypal.com/sdk/js?client-id=AcMjjueQiRA8iZZ...&currency=INR"></script>
+
+<div id="paypal-button-container"></div>
+
+<script>
+paypal.Buttons({
+  createOrder: function(data, actions) {
+    return actions.order.create({
+      purchase_units: [{ amount: { value: '28990' } }]
+    });
+  },
+  onApprove: function(data, actions) {
+    return actions.order.capture().then(function(details) {
+      alert('Payment Ho Gaya! ' + details.payer.name.given_name);
+    });
+  }
+}).render('#paypal-button-container');
+</script>
