@@ -210,4 +210,27 @@ function addProduct(){
 function clearAllData(){if(!confirm("Sab delete?"))return;localStorage.removeItem('gcs_orders');localStorage.removeItem('gcs_users');openAdmin();}
 updateUserUI();render();showCart();
 </script>
+  <!-- PAYMENT - GHOSH CONSUMER SOLUTIONS PVT LTD -->
+<div style="background:#fff;max-width:450px;margin:20px auto;padding:22px;border-radius:16px;border:2px solid #0f172a;text-align:center;box-shadow:0 4px 20px rgba(0,0,0,.08)">
+<h2 style="margin:0;color:#0f172a">Ghosh Consumer Solutions Pvt. Ltd.</h2>
+<p style="color:#666;font-size:14px;margin:8px 0">GCSPL - Secure Payment via Cashfree<br>UPI | Card | NetBanking</p>
+
+<input id="gcsplName" placeholder="Full Name" style="width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;margin:7px 0;box-sizing:border-box">
+<input id="gcsplPhone" placeholder="Phone Number" style="width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;margin:7px 0;box-sizing:border-box">
+<input id="gcsplService" placeholder="Service Name - jaise: Consultancy" style="width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;margin:7px 0;box-sizing:border-box">
+<input id="gcsplAmount" type="number" placeholder="Amount ₹ - jaise 999" style="width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;margin:7px 0;box-sizing:border-box">
+
+<a id="gcsplPayBtn" href="https://payments.cashfree.com/forms/GCSPL" target="_blank" style="display:block;background:#0f172a;color:#fff;padding:14px;border-radius:10px;font-weight:800;text-decoration:none;margin-top:10px;font-size:16px">💳 Pay Now - GCSPL</a>
+<p style="font-size:12px;color:#888;margin-top:10px">🔒 100% Secure Payment | Receipt Cashfree se milegi</p>
+</div>
+
+<script>
+document.getElementById('gcsplPayBtn').onclick = function(){
+  let n = document.getElementById('gcsplName').value;
+  let amt = document.getElementById('gcsplAmount').value;
+  if(!n) return alert("Apna Naam likho");
+  if(!amt) return alert("Amount likho - jaise 999");
+  alert("Thank You " + n + "! Ab Cashfree Payment Page khulega.");
+}
+</script>
 </body></html>
